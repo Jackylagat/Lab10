@@ -1,6 +1,9 @@
 from database.dao import DAO
 import networkx as nx
 
+from model.bonifico import Bonifico
+
+
 class Model:
     def __init__(self):
         self._nodes = None
@@ -12,21 +15,41 @@ class Model:
         Costruisce il grafo (self.G) inserendo tutte le Filiali (i nodi) presenti e filtrando i Collegamenti con
         importo medio per bonifico >= threshold (euro)
         """
-        # TODO
+        filiali = DAO.get_filiali()
+        bonifici = DAO.get_bonifici()
+
+        for filiali in filiali.values():
+            self.G.add_nodes_from(filiali)
+
+        collegamenti = {}
+        num_collegamenti = 0
+        for bonifico in bonifici:
+            coppia = tuple(sorted((bonifico.id_filiale_origine, bonifico.id_filiale_destinazione)))
+            importo = bonifico.importo
+            if coppia not in collegamenti:
+                num_collegamenti += 1
+                collegamenti[coppia] = [importo, num_collegamenti]
+            else:
+                collegamenti[coppia][0] += importo
+                collegamenti[coppia][1] += 1
+
+
+
+
 
     def get_num_edges(self):
         """
         Restituisce il numero di Collegamenti (edges) del grafo
         :return: numero di edges del grafo
         """
-        # TODO
+        return self.G.number_of_edges()
 
     def get_num_nodes(self):
         """
         Restituisce il numero di Filiali (nodi) del grafo
         :return: numero di nodi del grafo
         """
-        # TODO
+        return self.G.number_of_nodes()
 
     def get_all_edges(self):
         """
