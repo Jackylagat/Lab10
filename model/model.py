@@ -19,14 +19,13 @@ class Model:
         bonifici = DAO.get_bonifici()
 
         for filiali in filiali.values():
-            self.G.add_nodes_from(filiali)
+            self.G.add_node(filiali)
 
         collegamenti = {}
         for bonifico in bonifici:
             coppia = tuple(sorted((bonifico.id_filiale_origine, bonifico.id_filiale_destinazione)))
             importo = bonifico.importo
             if coppia not in collegamenti:
-                num_collegamenti += 1
                 collegamenti[coppia] = [importo, 1]
             else:
                 collegamenti[coppia][0] += importo
