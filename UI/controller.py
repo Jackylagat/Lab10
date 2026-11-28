@@ -25,7 +25,7 @@ class Controller:
             archi = self._model.get_all_edges()
 
         except ValueError:
-            self._view.alert('Inserire un importo valido')
+            self._view.show_alert('Inserire un importo valido')
             return
 
 
@@ -44,7 +44,15 @@ class Controller:
             filiale1 = filiali[id1]
             filiale2 = filiali[id2]
             peso = peso['weight']
-            print(f'{i}) [{filiale1.nome}({filiale1.provincia}) -> {filiale2.nome}({filiale2.provincia})] -- Importo medio per bonifico: {peso}')
+            self._view.lista_visualizzazione.controls.append(
+                ft.Text(
+                    f'{i}) [{filiale1.nome} ({filiale1.provincia}) -> '
+                    f'{filiale2.nome} ({filiale2.provincia})] -- '
+                    f'Importo medio per bonifico: € {peso:.2f}'
+                )
+            )
+        self._view.update()
+
 
 
 

@@ -1,8 +1,6 @@
 from database.dao import DAO
 import networkx as nx
 
-from model.bonifico import Bonifico
-
 
 class Model:
     def __init__(self):
@@ -18,11 +16,13 @@ class Model:
         filiali = DAO.get_filiali()
         bonifici = DAO.get_bonifici()
 
-        for filiali in filiali.values():
-            self.G.add_node(filiali)
+        self.G.clear()
+
+        self.G.add_nodes_from(filiali.keys())  # tutte le filiali come nodi
 
         collegamenti = {}
-        for bonifico in bonifici:
+
+        for bonifico in bonifici.values():
             coppia = tuple(sorted((bonifico.id_filiale_origine, bonifico.id_filiale_destinazione)))
             importo = bonifico.importo
             if coppia not in collegamenti:
@@ -39,12 +39,6 @@ class Model:
             media = valori[0] / valori[1]
             if media >= threshold:
                 self.G.add_edge(coppia[0], coppia[1], weight=media)
-
-
-
-
-
-
 
 
 
