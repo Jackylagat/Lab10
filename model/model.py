@@ -6,6 +6,7 @@ class Model:
     def __init__(self):
         self._nodes = None
         self._edges = None
+        self._filiali = {}
         self.G = nx.Graph()
 
     def costruisci_grafo(self, threshold):
@@ -23,6 +24,10 @@ class Model:
         collegamenti = {}
 
         for bonifico in bonifici.values():
+
+            # Controllo che non si contino i bonifici mandati da una banca a se stessa (non sarebbe piu un grafo semplice)
+            if bonifico.id_filiale_origine == bonifico.id_filiale_destinazione:
+                continue
             coppia = tuple(sorted((bonifico.id_filiale_origine, bonifico.id_filiale_destinazione)))
             importo = bonifico.importo
             if coppia not in collegamenti:
@@ -62,3 +67,9 @@ class Model:
         :return: gli edges del grafo con gli attributi (il weight)
         """
         return self.G.edges(data=True)
+
+    def get_filiale(self, id_filiale):
+        filiali = DAO.get_filiali()
+        self._filiali = filiali
+
+        return self._filiali[id_filiale]

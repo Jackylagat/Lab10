@@ -1,7 +1,6 @@
 import flet as ft
 from UI.view import View
 from model.model import Model
-from database.dao import DAO
 
 
 class Controller:
@@ -39,18 +38,14 @@ class Controller:
 
 
 
-        filiali = DAO.get_filiali()
+
         for i, (id1, id2, peso) in enumerate(archi, start=1):
-            filiale1 = filiali[id1]
-            filiale2 = filiali[id2]
-            peso = peso['weight']
-            self._view.lista_visualizzazione.controls.append(
-                ft.Text(
-                    f'{i}) [{filiale1.nome} ({filiale1.provincia}) -> '
-                    f'{filiale2.nome} ({filiale2.provincia})] -- '
-                    f'Importo medio per bonifico: € {peso:.2f}'
-                )
-            )
+            f1 = self._model.get_filiale(id1)
+            f2 = self._model.get_filiale(id2)
+            self._view.lista_visualizzazione.controls.append(ft.Text(
+                f"{i}) [{f1.nome} ({f1.provincia}) -> {f2.nome} ({f2.provincia})] -- "
+                f"Importo medio per bonifico: € {peso['weight']:.2f}"
+            ))
         self._view.update()
 
 
